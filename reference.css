@@ -1,0 +1,198 @@
+/* v3 — screenshot-matched wiki reading layout; deliberately overrides v2 */
+:root{
+ --header:#00a69d;--header-dark:#1eaa7b;--page-bg:#f5f5f5;--panel-bg:#fff;
+ --text:#171717;--muted:#6e7580;--border:#d2d2d2;--strong-border:#c9c9c9;
+ --link:#0076d5;--toc-bg:#fff;--inset-bg:#f8f8f8;--inset-hover:#f4f4f4;
+ --info-edge:#00a99e;--shadow:none
+}
+html[data-theme="dark"]{
+ --header:#087e76;--header-dark:#087e64;--page-bg:#171819;--panel-bg:#202122;
+ --text:#e5e5e5;--muted:#a1a4ab;--border:#444547;--strong-border:#555759;
+ --link:#62afff;--toc-bg:#252627;--inset-bg:#28292b;--inset-hover:#353638;
+ --info-edge:#14a89a;--shadow:none
+}
+body{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;font-size:15px;line-height:1.6}
+.site-header{height:55px;background:linear-gradient(105deg,#00a69d 15%,#02a59c 50%,#22aa7c 100%);box-shadow:none}
+html[data-theme="dark"] .site-header{background:linear-gradient(105deg,#13746e,#187d64)}
+.nav-inner{max-width:none;padding:0 18px;gap:16px}
+.nav-logo{font-size:21px;font-weight:800;letter-spacing:-.6px;gap:8px}
+.nav-logo .logo-mark{height:30px;width:30px;stroke-width:2.8}
+.nav-links{margin-left:9px;gap:9px}
+.nav-links>a,.nav-links>button{font-size:16px;padding:0 8px;font-weight:650;gap:9px}
+.nav-links svg{width:18px;height:18px}
+.nav-special>summary{font-size:16px;padding:0 8px;gap:10px}
+.nav-special>summary>svg{height:18px;width:18px}
+.nav-search{width:274px;max-width:300px;min-width:155px;margin-left:0}
+.search-input-wrap{height:40px;background:#fff;border:0;border-radius:3px}
+.nav-search input{font-size:14px;padding-left:11px;color:#242424}
+#searchButton svg{width:19px;height:19px}
+.random-button{margin-left:auto;width:41px;height:40px;border:0;border-radius:3px;background:#fff;color:#333;font-size:21px;font-weight:bold;flex:none}
+.random-button:hover{background:#e8eff0}
+.account-icon{background:none;border:0;color:#fff;width:48px;height:40px;font-size:28px;position:relative;text-indent:-9999px;overflow:hidden;flex:none}
+.account-icon:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;left:19px;top:8px}
+.account-icon:after{content:"";position:absolute;width:19px;height:11px;border-radius:9px 9px 1px 1px;background:#fff;left:15px;top:21px}
+.theme-button{width:25px;height:35px;opacity:.85}
+.page-shell{max-width:1382px;margin:0;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:16px 0 70px 14px}
+.article-panel{border:1px solid var(--border);border-radius:5px;overflow:hidden;min-height:calc(100vh - 70px);box-shadow:none}
+.article-top{padding:20px 25px 0}
+.title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.title-row h1{font-size:32px;line-height:1.35;font-weight:750;letter-spacing:-.8px;max-width:calc(100% - 353px);margin:0}
+.document-submeta{font-size:12px;letter-spacing:0;color:var(--muted);margin-top:3px}
+.document-tools{border:0;border-radius:0;margin-top:1px;align-items:center;gap:0;background:transparent;overflow:visible}
+.document-tools button{height:35px;min-width:auto;font-size:14px;color:#5b5e62;border:1px solid var(--border);border-right:0;background:var(--panel-bg)}
+.document-tools .wiki-star{width:38px;position:relative;font-size:23px;border-radius:5px 0 0 5px}
+.document-tools .wiki-action{padding:0 11px;display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.document-tools .wiki-action span{color:var(--text)}
+.document-tools .wiki-more{width:36px;margin-left:8px;border-radius:5px;border:1px solid var(--border);font-size:22px}
+.banner-space{margin:27px 30px 23px;height:90px}
+.banner-ad{width:100%;height:90px;border:1px solid #e2e5e9;background:linear-gradient(90deg,#fff,#fbfcfe);position:relative;display:flex;align-items:center;padding:0 45px;gap:26px;color:#111}
+.banner-copy{display:flex;flex-direction:column;flex:1;min-width:0;gap:2px}
+.banner-head{font-size:23px;letter-spacing:1.1px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner-sub{font-size:13px;color:#606c92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner-open{display:grid;place-items:center;background:#008af9;box-shadow:0 3px 8px #0002;border-radius:30px;color:#fff!important;height:36px;width:180px;flex:none;font-weight:600}
+.banner-open:hover{text-decoration:none;background:#087bdf}
+.banner-mark{position:absolute;right:8px;top:0;font-size:12px;color:#439ade}
+.article-body{padding:0 24px 60px}
+.category-line{font-size:13px;color:var(--text);height:31px;display:flex;align-items:center;gap:5px;margin:0 0 7px;padding:0 8px;border-radius:5px;background:var(--panel-bg)}
+.category-sep{margin:0 1px;color:var(--muted)}
+.supported-line{font-size:15px;font-weight:600;border:0!important;background:none!important;padding:0!important;margin:0!important}
+.wiki-meta-lines{font-size:15px;line-height:1.48;margin:8px 0 18px}
+.wiki-locked{margin:9px 0 16px}
+.wiki-connection{margin:0 0 0}
+.small-icon{display:inline-grid;place-items:center;border-radius:50%;height:21px;width:21px;margin-right:5px;font-size:13px;font-weight:bold;color:#fff;background:#08a997;vertical-align:middle}
+.lock-icon{border-radius:3px;background:#797979;height:18px;width:18px;font-size:11px}
+.wiki-shortcut-panels{max-width:700px;margin:0 auto 19px}
+.colored-folding{border:2px solid #00a996;text-align:center;margin:0 0 9px}
+.colored-title{background:linear-gradient(90deg,#00a59e,#13ad7d);padding:7px;color:white;font-size:19px;font-weight:800;letter-spacing:.4px;line-height:1.45}
+.colored-folding button{width:100%;border:0;background:var(--panel-bg);color:var(--text);font-size:14px;font-weight:700;line-height:31px}
+.shortcut-inner{border:2px solid #72b800}
+.service-title{padding:8px 14px;text-align:center;color:#59a500;font-size:17px;font-weight:750;border-bottom:1px solid var(--border);background:var(--inset-bg)}
+.service-items{display:grid;grid-template-columns:1fr 1fr;min-height:70px}
+.service-items a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;border-right:1px solid var(--border);padding:9px 8px}
+.service-items a:last-child{border-right:0}
+.service-symbol{display:grid;place-items:center;width:30px;height:30px;background:#06a791;color:#fff;border-radius:50%;font-size:23px}
+.service-items a:last-child .service-symbol{background:#404650}
+.wiki-lead-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:18px 0 23px;min-height:250px}
+.article-index{padding:10px 13px 15px;width:275px;min-width:0;max-width:38%;display:block;border:1px solid var(--strong-border);background:var(--toc-bg);margin:0}
+.toc-header{font-size:16px;font-weight:500;margin-bottom:9px}
+.toc-header strong{font-weight:500}
+.toc-toggle{color:#6b6b6b;font-size:16px}
+.toc-list{font-size:13px}
+.toc-list li{line-height:1.55}
+.toc-list a{font-size:13px}
+.toc-depth-2{padding-left:13px}
+.toc-depth-3{padding-left:23px}
+.wiki-topic-infobox{width:400px;max-width:51%;border:2px solid #00a69f;text-align:center;align-self:flex-start;background:var(--panel-bg);font-size:14px;flex:none}
+.topic-title{background:linear-gradient(90deg,#00a69d,#11b57b);color:#fff;font-size:20px;font-weight:750;padding:7px 5px 0}
+.topic-subtitle{background:linear-gradient(90deg,#00a69d,#11b57b);color:#fff;font-size:13px;font-weight:bold;padding:0 5px 8px}
+.topic-body{display:grid;grid-template-columns:40% 60%;min-height:130px}
+.topic-symbol{display:grid;place-items:center;border-right:1px solid var(--border);font-size:26px;font-weight:900;color:white;position:relative;isolation:isolate}
+.topic-symbol:before{content:"";position:absolute;z-index:-1;border-radius:50%;width:85px;height:85px;background:#08ab8b;left:50%;top:50%;transform:translate(-50%,-50%)}
+.topic-desc{display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:center;padding:12px 7px;color:var(--text)}
+.topic-desc strong{font-size:14px}
+.topic-desc span{font-size:12px}
+.wiki-document{font-size:15.5px;line-height:1.6;word-break:keep-all}
+.wiki-document p{margin:10px 0 14px}
+.wiki-document .wiki-heading{display:flex;align-items:center;gap:8px;min-width:0;font-size:25px;line-height:1.45;font-weight:740;border-bottom:1px solid var(--strong-border);padding:0 0 6px;margin:38px 0 13px;letter-spacing:-.5px;scroll-margin-top:70px}
+.wiki-document .wiki-subheading{display:flex;align-items:center;gap:7px;font-size:20px;line-height:1.45;font-weight:740;border-bottom:1px solid var(--border);padding-bottom:5px;margin:27px 0 11px;letter-spacing:-.4px;scroll-margin-top:70px}
+.wiki-heading .heading-anchor,.wiki-subheading .heading-anchor{color:#0074df!important;font-weight:750;white-space:nowrap}
+.heading-collapse{border:0;background:none;padding:0;color:#59616a;font-size:23px;line-height:1;flex:none;width:20px;height:25px;display:grid;place-items:center;transform-origin:center center}
+.heading-collapse[aria-expanded="false"]{transform:rotate(-90deg)}
+.heading-edit{font-size:12px;color:#0075dc;border:0;background:none;margin-left:auto;margin-top:-5px;flex:none;padding:6px 0 5px 7px;align-self:flex-start}
+.heading-edit:hover{text-decoration:underline}
+.heading-jump{display:none}
+.heading-content{display:flow-root}
+.wiki-notice{margin:7px 0 9px;padding:0;gap:3px;background:none;border:0;font-size:14.7px}
+.notice-icon{color:var(--text)}
+.wiki-step{margin:6px 0;gap:7px;font-size:15px}
+.step-num{min-width:22px;font-weight:450}
+.faq-item{border:0;border-bottom:1px solid var(--border);margin:0 0 8px}
+.faq-item summary{font-size:15px;background:var(--inset-bg)}
+.faq-body{font-size:15px}
+.article-footer{font-size:12px;color:var(--muted)}
+.right-rail{position:sticky;top:71px;max-height:none;overflow:visible;display:flex;flex-direction:column;gap:16px}
+.rail-box{background:var(--panel-bg);border:1px solid var(--border);border-radius:6px;padding:13px 20px;box-shadow:none}
+.rail-headline{font-size:16px;display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.rail-headline strong{font-weight:720}
+.rail-head-icon{color:#94999b;font-size:22px;line-height:1}
+.rail-keyword{min-height:90px}
+.rail-keyword p{font-size:14px;margin:3px 0;display:flex;align-items:center;gap:16px}
+.rail-keyword p span{font-size:13px;color:var(--text)}
+.rail-recent{min-height:335px;padding-top:15px}
+.rail-chevron{color:#69727a;margin-left:auto;font-size:21px}
+.recent-list{display:flex;flex-direction:column;gap:0}
+.recent-list a{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;line-height:1.5;padding:4px 0;white-space:nowrap}
+.recent-list a span{overflow:hidden;text-overflow:ellipsis}
+.recent-list small{font-size:10px;color:var(--text);flex:none}
+.rail-promo{width:300px;height:600px;margin:0 auto;overflow:hidden;flex:none;background:#dadada}
+.rail-promo img{width:300px;height:600px;object-fit:cover;display:block}
+.float-controls{right:16px;bottom:15px;gap:8px}
+.float-controls button{width:40px;height:42px;border-radius:6px;box-shadow:0 2px 5px #0002;background:var(--panel-bg)}
+.editor-dialog{color:var(--text);background:var(--panel-bg);border:1px solid var(--border);width:min(620px,calc(100vw - 32px));padding:22px;border-radius:5px;box-shadow:0 10px 50px #0003}
+.editor-dialog::backdrop{background:#0008}
+.editor-head{display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.editor-head button{background:transparent;border:0;color:var(--text);font-size:19px}
+.editor-explain{color:var(--muted);font-size:13px;margin:12px 0}
+#editText{width:100%;min-height:220px;max-height:45vh;resize:vertical;background:var(--inset-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:12px;font:14px/1.5 inherit}
+.editor-controls{display:flex;justify-content:end;gap:10px;margin-top:13px}
+.editor-controls button{background:var(--inset-bg);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:8px 13px}
+.editor-controls #editSave{background:#069f96;color:white;border-color:#069f96}
+@media(max-width:1350px){.page-shell{max-width:none;margin:0;padding:14px;grid-template-columns:minmax(0,1fr) 305px;gap:14px}.right-rail{top:70px}.rail-box{padding:12px 15px}.banner-head{font-size:20px}.title-row h1{font-size:28px}}
+@media(max-width:1100px){.page-shell{grid-template-columns:minmax(0,1fr) 270px}.rail-promo{width:260px;height:520px}.rail-promo img{width:260px;height:520px}.wiki-topic-infobox{width:340px}.nav-links{gap:0;margin-left:0}.nav-links>a,.nav-special>summary{font-size:13px;padding:0 5px}.nav-inner{gap:8px}}
+@media(max-width:950px){.page-shell{grid-template-columns:minmax(0,1fr);margin:0 auto}.right-rail{display:none}.article-panel{max-width:none}.title-row h1{max-width:calc(100% - 340px)}}
+@media(max-width:680px){
+ .site-header{height:48px}.nav-inner{padding:0 9px;gap:7px}.nav-logo{font-size:16px}.nav-logo .logo-mark{width:23px;height:23px}.nav-links{display:none}.random-button{width:31px;height:33px;font-size:16px}.account-icon{width:30px;height:33px}.account-icon:before{left:12px;top:5px}.account-icon:after{left:8px;top:18px}.nav-search{width:auto;max-width:none;min-width:0;flex:1}.nav-search .search-input-wrap{height:33px}.nav-search input{font-size:12px;padding-left:7px}.theme-button{width:24px}
+ .page-shell{padding:7px 0 35px}.article-panel{border-radius:0;border-left:0;border-right:0}
+ .article-top{padding:17px 14px 0}.title-row{flex-wrap:wrap;gap:7px}.title-row h1{max-width:100%;flex-basis:100%;font-size:24px;line-height:1.34}.document-tools{order:2;margin:2px 0 0}.document-tools .wiki-action{font-size:11px;padding:0 7px}.document-tools .wiki-action span{font-size:11px}.document-tools button{height:31px}.document-tools .wiki-more{height:31px;width:33px}
+ .document-submeta{font-size:11px;margin:4px 0 0}.banner-space{margin:14px 12px;height:74px}.banner-ad{height:74px;padding:0 9px;gap:7px}.banner-head{font-size:14px;white-space:normal;line-height:1.25;letter-spacing:0}.banner-sub{font-size:10px}.banner-open{width:68px;height:30px;font-size:12px;flex:none}.article-body{padding:0 12px 35px}
+ .category-line{height:auto;min-height:30px;font-size:11px;flex-wrap:wrap}.wiki-meta-lines{font-size:13px;margin:8px 0 13px}.wiki-locked{margin:8px 0 12px}.wiki-shortcut-panels{margin-bottom:14px}.colored-title{font-size:16px}.service-title{font-size:13px}.service-items{min-height:62px}.service-items a{font-size:13px}.service-symbol{width:27px;height:27px;font-size:18px}
+ .wiki-lead-grid{flex-wrap:wrap;justify-content:stretch;gap:12px;min-height:0}.article-index{max-width:100%;width:100%;padding:10px 13px 13px}.wiki-topic-infobox{width:100%;max-width:100%}.topic-title{font-size:18px}.topic-body{min-height:125px}
+ .wiki-document{font-size:14px}.wiki-document .wiki-heading{font-size:21px;margin:28px 0 12px;gap:5px}.wiki-document .wiki-subheading{font-size:17px;margin:22px 0 10px;gap:5px}.heading-collapse{width:16px;font-size:19px}.heading-edit{font-size:11px}.wiki-step{font-size:13.5px}.wiki-notice{font-size:13px}.faq-item summary,.faq-body{font-size:13px}
+ .float-controls button{width:35px;height:36px}.float-controls{right:8px;bottom:9px}
+}
+@media(max-width:370px){.nav-inner{gap:5px;padding:0 5px}.account-icon{display:none}.random-button{display:none}.title-row h1{font-size:21px}.document-tools .wiki-action{padding:0 5px}}
+
+.wiki-logo-image{width:123px;height:35px;object-fit:contain;display:block}
+@media(max-width:680px){.wiki-logo-image{width:100px;height:29px}}
+@media(max-width:370px){.wiki-logo-image{width:92px;height:26px}}
+/* Side panels scroll away, while the tall reference visual remains sticky during reading. */
+@media(min-width:951px){.right-rail{position:relative;top:auto;align-self:stretch;max-height:none}.rail-promo{position:sticky;top:10px}}
+
+/* v4: wiki-style section folding, fixed label/editor geometry */
+.wiki-document .wiki-heading,.wiki-document .wiki-subheading {
+  min-width:0;gap:7px;align-items:center;position:relative;
+}
+.wiki-document .wiki-heading{margin:37px 0 13px;padding:0 0 7px}
+.wiki-document .wiki-subheading{margin:26px 0 10px;padding:0 0 5px}
+.heading-label{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;line-height:1.43}
+.wiki-heading .heading-anchor,.wiki-subheading .heading-anchor{flex:0 0 auto;margin:0;line-height:1.43}
+.empty-heading-anchor{display:none}
+.heading-edit{align-self:center;margin:0 0 2px auto;padding:3px 0 3px 7px;white-space:nowrap;line-height:1.2}
+.heading-collapse{position:relative;display:block;flex:0 0 19px;width:19px;height:27px;
+  padding:0;margin:0;border:none;background:none;font-size:0;color:#65717e;
+  cursor:pointer;transform:none!important;transition:color .15s ease}
+.heading-collapse::before{content:'';position:absolute;left:4px;top:8px;width:9px;height:9px;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(45deg);transition:transform .14s ease;transform-origin:center}
+.heading-collapse[aria-expanded='false']::before{transform:rotate(-45deg);left:2px;top:8px}
+.heading-collapse:hover{color:var(--link)}
+.wiki-document .wiki-heading[data-collapsed='true'] .heading-label,
+.wiki-document .wiki-subheading[data-collapsed='true'] .heading-label{color:#8cbbe7}
+.wiki-document .wiki-heading[data-collapsed='true'] .heading-anchor,
+.wiki-document .wiki-subheading[data-collapsed='true'] .heading-anchor{color:#8cbbe7!important}
+.wiki-document .wiki-heading[data-collapsed='true'] .heading-collapse,
+.wiki-document .wiki-subheading[data-collapsed='true'] .heading-collapse{color:#a6afba}
+html[data-theme='dark'] .wiki-document [data-collapsed='true'] .heading-label{color:#629bc6}
+html[data-theme='dark'] .wiki-document [data-collapsed='true'] .heading-anchor{color:#629bc6!important}
+.heading-content[hidden]{display:none!important}
+/* Avoid stacking extra margins between closed headings, while preserving wiki section spacing. */
+.wiki-document .wiki-heading[data-collapsed='true'],
+.wiki-document .wiki-subheading[data-collapsed='true']{margin-bottom:9px}
+@media(max-width:680px){
+ .wiki-document .wiki-heading{margin:27px 0 11px;font-size:21px;gap:5px}
+ .wiki-document .wiki-subheading{margin:21px 0 9px;font-size:17px;gap:5px}
+ .heading-collapse{flex-basis:16px;width:16px;height:23px}
+ .heading-collapse::before{width:8px;height:8px;left:3px;top:7px}
+ .heading-collapse[aria-expanded='false']::before{left:2px;top:7px}
+ .heading-edit{font-size:11px;flex:none;max-width:42px}
+}
