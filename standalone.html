@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="지니TV 셋톱박스에서 외부 브라우저 및 Projectivy Launcher를 설치하고 홈 화면을 변경하는 방법을 안내하는 위키형 문서" name="description"/>
+<title>지니TV 외부 앱 설치 및 홈 화면 변경 - 나무위키형 가이드</title>
+<style>
+/* 지니TV 위키형 문서 — espejo 계열 읽기 화면을 참고한 정적 스킨 */
+:root {
+  color-scheme: light;
+  --header: #00a495; --header-dark: #008e83;
+  --page-bg: #e8e8e8; --panel-bg: #fff; --text: #242424;
+  --muted: #7a7a7a; --border: #ddd; --strong-border: #bbb;
+  --inset-bg: #f7f7f7; --inset-hover: #eee; --link: #008f8a;
+  --toc-bg: #fdfdfd; --info-bg: #f1fafa;
+  --info-edge: #00a495; --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --search-panel-bg: #fff;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --header: #008d80; --header-dark: #006b62;
+  --page-bg: #111213; --panel-bg: #1d1e20; --text: #e1e1e1;
+  --muted: #999; --border: #3a3b3e; --strong-border: #535459;
+  --inset-bg: #242527; --inset-hover: #303235; --link: #00c5ba;
+  --toc-bg: #222325; --info-bg: #132b28;
+  --info-edge: #00ae9f; --shadow: 0 1px 5px rgba(0,0,0,.15);
+  --search-panel-bg: #27282a;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{margin:0;background:var(--page-bg);color:var(--text);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;font-size:14.4px;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+button,input{font:inherit}button{cursor:pointer}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #f4a900;outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+[hidden]{display:none!important}
+.site-header{height:54px;background:linear-gradient(110deg,var(--header) 15%,var(--header-dark));color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.nav-inner{height:100%;max-width:1650px;margin:auto;padding:0 19px;display:flex;align-items:center;gap:15px}
+.nav-logo{display:flex;align-items:center;flex:none;gap:7px;color:#fff;font-size:21px;font-weight:800;letter-spacing:-1px;white-space:nowrap;text-decoration:none!important}
+.nav-logo .logo-mark{width:28px;height:28px;stroke-width:2.6}
+.nav-links{display:flex;align-items:stretch;height:100%;gap:1px;white-space:nowrap}
+.nav-links>a,.nav-links>button{display:flex;align-items:center;gap:5px;color:#fff;background:transparent;border:0;padding:0 12px;font-size:14px;font-weight:600;text-decoration:none;transition:background .15s}
+.nav-links>a:hover,.nav-links>button:hover{background:#ffffff1f;text-decoration:none}
+.nav-links svg{width:17px;height:17px;stroke-width:2}
+.nav-search{position:relative;margin-left:auto;min-width:130px;width:260px;max-width:300px}
+.search-input-wrap{display:flex;align-items:center;height:34px;border-radius:3px;background:rgba(255,255,255,.98);color:#444;border:1px solid rgba(0,0,0,.11)}
+.nav-search input{border:none;background:transparent;color:#222;padding:0 10px;width:100%;min-width:0;height:100%;outline:0;font-size:13px}
+.nav-search input::placeholder{color:#888}
+.shortcut{color:#9a9a9a;font:10px system-ui,sans-serif;border:1px solid #e3e3e3;padding:2px 4px;border-radius:3px;white-space:nowrap}
+#searchButton{width:36px;height:100%;border:none;background:transparent;color:#666;display:grid;place-items:center;flex:none}
+#searchButton:hover{color:var(--header)}
+#searchButton svg{width:16px;height:16px}
+.search-results{position:absolute;right:0;top:calc(100% + 8px);background:var(--search-panel-bg);color:var(--text);border:1px solid var(--border);border-radius:4px;box-shadow:0 5px 20px #0002;width:max(320px,100%);max-height:350px;overflow-y:auto;z-index:80;padding:5px}
+.search-label{font-size:11px;color:var(--muted);padding:7px 10px}
+.search-result{display:flex;align-items:flex-start;gap:7px;width:100%;padding:9px 10px;border:0;border-radius:3px;background:transparent;text-align:left;color:var(--text);font-size:13px;line-height:1.4}
+.search-result:hover,.search-result.active{background:var(--inset-hover)}
+.search-result>span:first-child{color:var(--link);font-size:12px;white-space:nowrap;min-width:22px}
+.search-empty{font-size:12px;padding:16px;color:var(--muted)}
+.nav-icon-btn{flex:none;background:transparent;color:#fff;border:0;border-radius:3px;width:34px;height:34px;display:grid;place-items:center}
+.nav-icon-btn:hover{background:#ffffff28}.mobile-menu{display:none}
+.page-shell{max-width:1620px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:15px;align-items:start;padding:18px 20px 60px}
+.article-panel{background:var(--panel-bg);min-height:calc(100vh - 145px);border:1px solid var(--border);border-radius:5px;box-shadow:var(--shadow);overflow:hidden}
+.article-top{padding:24px 29px 15px}
+.title-row{display:flex;align-items:start;gap:14px}
+h1{font-size:30px;line-height:1.24;letter-spacing:-1.1px;font-weight:730;margin:0 0 11px;word-break:keep-all}
+.document-submeta{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.middle-dot{color:#b0b0b0}
+.article-actions{display:flex;align-items:stretch;gap:0;border-bottom:1px solid var(--border);margin:20px 0 0;height:39px}
+.act-btn{display:inline-flex;align-items:center;padding:0 14px;background:transparent;color:var(--muted);border:0;border-bottom:2px solid transparent;font-size:13px;white-space:nowrap}
+.act-btn:hover{color:var(--text);background:var(--inset-bg)}
+.act-btn.active{color:var(--text);font-weight:650;border-bottom:2px solid var(--header)}
+.act-btn.icon{margin-left:auto}
+.article-body{padding:1px 29px 55px;line-height:1.64}
+.category-line{padding:10px 11px;border:1px solid var(--border);font-size:12.4px;color:var(--muted);margin:15px 0 22px}
+.category-line>span:first-child{font-weight:600;color:var(--text)}
+.category-sep{margin:0 6px;color:var(--muted)}
+.wiki-infobox{display:flex;border:1px solid var(--info-edge);border-radius:2px;margin:0 0 23px;background:var(--info-bg);min-height:73px;overflow:hidden}
+.infobox-label{width:70px;flex:none;background:var(--info-edge);display:flex;align-items:center;justify-content:center;font-weight:750;font-size:15px;color:white}
+.infobox-message{display:flex;flex-direction:column;justify-content:center;padding:12px 16px;gap:3px}
+.infobox-message strong{font-size:15px}.infobox-message span{font-size:12.5px;color:var(--muted)}
+.article-index{border:1px solid var(--strong-border);background:var(--toc-bg);display:table;max-width:100%;min-width:290px;margin:0 0 25px;padding:12px 17px 14px;font-size:13.7px}
+.toc-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 7px;font-size:17px}
+.toc-toggle{border:none;color:var(--link);font-size:12px;background:transparent;padding:4px 0}
+.toc-list,.drawer-list{list-style:none;margin:0;padding:0}.toc-list li{line-height:1.65;margin:0}.toc-list a{display:block;padding:1px 0;white-space:normal}.toc-list a:hover{text-decoration:underline}.toc-list .toc-num{color:var(--link);padding-right:7px}.toc-depth-2{padding-left:17px}.toc-depth-3{padding-left:35px;font-size:12.9px}
+.toc-list a.is-active,.rail-toc a.is-active,.drawer-list a.is-active{font-weight:700}
+.wiki-document{font-size:14.7px;line-height:1.72}
+.wiki-document p{margin:.32em 0 .68em}
+.wiki-document .wiki-heading{position:relative;font-size:24px;line-height:1.35;font-weight:720;letter-spacing:-.8px;border-bottom:1px solid var(--strong-border);padding:0 0 7px;margin:38px 0 17px;scroll-margin-top:82px}
+.wiki-document .wiki-heading:first-of-type{margin-top:13px}
+.wiki-document .wiki-heading>.heading-anchor{color:var(--link);font-weight:650;letter-spacing:0}
+.wiki-document .wiki-subheading{font-size:19px;line-height:1.36;font-weight:700;letter-spacing:-.4px;border-bottom:1px solid var(--border);padding:0 0 5px;margin:25px 0 10px;scroll-margin-top:82px}
+.wiki-subheading .heading-anchor{color:var(--link)}
+.heading-jump{font-size:12px;color:var(--muted);font-weight:400;opacity:0;margin-left:5px;vertical-align:middle}
+.wiki-heading:hover .heading-jump,.wiki-subheading:hover .heading-jump{opacity:1}
+.wiki-step{display:flex;align-items:flex-start;gap:10px;margin:6px 0;line-height:1.65}
+.step-num{color:var(--text);font-weight:600;min-width:21px;text-align:center;flex:none}
+.wiki-bullet{display:flex;gap:8px;margin:2px 0 2px 22px}.bullet-dot{min-width:8px}
+.indented{padding-left:28px;color:var(--muted)}
+.wiki-notice{display:flex;align-items:flex-start;gap:8px;margin:9px 0;padding:6px 10px;background:var(--inset-bg);font-size:13.7px;border-left:3px solid var(--info-edge)}
+.notice-icon{font-weight:700;flex:none;color:var(--link)}
+.supported-line{border:1px solid var(--border);padding:9px 12px;background:var(--inset-bg);font-size:13px;display:inline-block;max-width:100%;margin:0 0 10px}
+.flow-step{margin-left:8px;padding-left:12px;border-left:2px solid var(--info-edge);font-weight:600;line-height:1.4}
+.flow-arrow{color:var(--muted);margin:0 0 0 17px;height:23px;line-height:23px}
+.route-link{font-weight:650}
+.external-icon{font-size:12px;color:var(--link);margin:0 2px}
+.direct-url{font-size:13px;word-break:break-all;overflow-wrap:anywhere}
+.faq-item{scroll-margin-top:82px;border-bottom:1px solid var(--border);margin:0 0 4px;background:var(--panel-bg)}
+.faq-item:first-of-type{border-top:1px solid var(--border)}
+.faq-item summary{display:flex;gap:8px;align-items:center;padding:9px 11px;cursor:pointer;background:var(--inset-bg);font-weight:650;list-style:none;line-height:1.55}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{background:var(--inset-hover)}
+.faq-item .faq-q{color:var(--link);font-weight:750}
+.faq-caret{font-size:13px;margin-left:auto;color:var(--muted);transition:transform .2s}
+.faq-item:not([open]) .faq-caret{transform:rotate(-90deg)}
+.faq-body{padding:9px 15px 13px;font-size:14px}
+.faq-answer-lead{margin:0 0 7px!important}.faq-body p{margin:.25em 0 .5em}
+.article-footer{margin:0 29px 25px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.footer-small{margin-top:8px}.article-footer code{font:12px ui-monospace,monospace;color:var(--muted)}
+.right-rail{position:sticky;top:72px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 86px);overflow:auto;scrollbar-width:thin}
+.rail-box{background:var(--panel-bg);border:1px solid var(--border);border-radius:4px;box-shadow:var(--shadow);padding:12px 14px 14px;font-size:12px}
+.rail-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:0 0 10px;margin:0 0 8px;font-size:14px}
+.rail-heading a{font-size:11px}.rail-toc{margin:0;padding:0;list-style:none;max-height:300px;overflow-y:auto;scrollbar-width:thin}.rail-toc li{border-bottom:1px solid var(--border)}.rail-toc li:last-child{border:0}.rail-toc a{display:block;padding:7px 1px;font-size:12.2px;line-height:1.35;color:var(--link)}
+.quick-nav>div:last-child{display:flex;flex-direction:column}.quick-nav>div:last-child a{display:block;padding:6px 0;border-bottom:1px solid var(--border)}.quick-nav>div:last-child a:last-child{border-bottom:0}
+.rail-hint p{font-size:12px;margin:6px 0;color:var(--muted)}
+.float-controls{position:fixed;z-index:25;bottom:22px;right:19px;display:flex;flex-direction:column;border:1px solid var(--border);background:var(--panel-bg);border-radius:5px;box-shadow:0 2px 7px #0002;overflow:hidden}
+.float-controls button{display:grid;place-items:center;width:35px;height:36px;border:0;border-bottom:1px solid var(--border);background:var(--panel-bg);color:var(--muted)}
+.float-controls button:last-child{border-bottom:0}.float-controls button:hover{background:var(--inset-hover);color:var(--link)}.float-controls svg{width:17px;height:17px}
+.toast{position:fixed;z-index:100;bottom:23px;left:50%;background:var(--text);color:var(--panel-bg);padding:10px 16px;font-size:13px;border-radius:4px;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:all .18s;max-width:calc(100vw - 36px);text-align:center;box-shadow:0 4px 15px #0002}.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-drawer{display:none}
+@media (max-width:1180px){.nav-links>a,.nav-links>button{padding:0 8px}.page-shell{grid-template-columns:minmax(0,1fr) 245px;gap:12px;padding:13px 12px 35px}.rail-box{padding:11px}.article-top{padding:22px 24px 12px}.article-body{padding-left:24px;padding-right:24px}}
+@media (max-width:1024px){.page-shell{display:block;max-width:850px}.right-rail{display:none}.nav-links>a:nth-child(2),.nav-links>a:nth-child(3){display:none}.nav-inner{padding:0 12px}.nav-search{width:230px;min-width:100px}}
+@media (max-width:680px){html{scroll-padding-top:62px}.site-header{height:49px}.nav-inner{gap:8px;padding:0 10px}.mobile-menu{display:grid}.nav-logo{font-size:18px;letter-spacing:-.8px;gap:4px}.nav-logo .logo-mark{height:22px;width:22px}.nav-links{display:none}.nav-search{width:auto;min-width:0;flex:1;max-width:none}.search-input-wrap{height:32px}.shortcut{display:none}.nav-search input{font-size:12px;padding:0 7px}.theme-button{width:28px}.theme-button svg{width:18px}.page-shell{margin:0;padding:6px 0 60px;max-width:none}.article-panel{border-left:0;border-right:0;border-radius:0;box-shadow:none;min-height:80vh}.article-top{padding:17px 15px 11px}.title-row h1{font-size:24px;letter-spacing:-.8px;margin-bottom:7px}.document-submeta{font-size:11px;gap:5px}.article-actions{margin-top:14px;height:35px}.act-btn{padding:0 11px;font-size:12px}.act-btn.icon{font-size:11px}.article-body{padding:0 14px 40px}.category-line{font-size:11px;padding:9px;margin:10px 0 14px}.wiki-infobox{min-height:65px;margin-bottom:16px}.infobox-label{width:50px;font-size:13px}.infobox-message{padding:9px 12px}.infobox-message strong{font-size:13px}.infobox-message span{font-size:11px}.article-index{display:block;width:100%;min-width:0;padding:9px 12px;margin-bottom:20px}.toc-header{font-size:15px}.toc-list{font-size:12.7px}.toc-depth-3{font-size:12px;padding-left:22px}.toc-depth-2{padding-left:12px}.wiki-document{font-size:13.7px;line-height:1.72}.wiki-document .wiki-heading{font-size:21px;margin:30px 0 13px;scroll-margin-top:65px}.wiki-document .wiki-subheading{font-size:17px;margin:23px 0 9px;scroll-margin-top:65px}.wiki-step{gap:7px;margin:6px 0}.step-num{min-width:20px}.wiki-notice{font-size:12.6px}.faq-body{font-size:13.2px}.faq-item{scroll-margin-top:65px}.supported-line{font-size:12px}.article-footer{margin:0 14px 21px}.float-controls{bottom:14px;right:10px}.float-controls button{width:32px;height:33px}.search-results{position:fixed;top:55px;right:9px;left:9px;width:auto;max-height:50vh}.mobile-drawer{display:block;position:fixed;left:0;top:0;height:100dvh;width:min(85vw,330px);background:var(--panel-bg);color:var(--text);z-index:91;overflow:auto;transform:translateX(-104%);transition:transform .2s ease;box-shadow:3px 0 20px #0003}.mobile-drawer.open{transform:translateX(0)}.mobile-drawer-backdrop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.52)}.drawer-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--border);font-size:17px;font-weight:700}.drawer-header button{background:transparent;border:0;color:var(--muted);font-size:19px}.drawer-list{padding:10px 16px}.drawer-list a{display:block;padding:6px 0;font-size:13.3px;line-height:1.4}.drawer-list .toc-depth-2{padding-left:10px}.drawer-list .toc-depth-3{padding-left:22px}.drawer-bottom{display:flex;border-top:1px solid var(--border);padding:14px;gap:9px}.drawer-bottom button{background:var(--inset-bg);border:1px solid var(--border);color:var(--text);border-radius:3px;padding:9px 11px;font-size:12px}}
+@media(max-width:370px){.logo-word{font-size:16px}.nav-inner{gap:5px;padding:0 6px}.nav-logo .logo-mark{width:20px}.nav-icon-btn{width:25px}.title-row h1{font-size:21px}.article-body{padding-left:11px;padding-right:11px}.article-top{padding-left:11px;padding-right:11px}.act-btn{padding:0 8px}.document-submeta{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* v2 — stronger fidelity to the original espejo wiki reader */
+:root {
+  --header: #48a597; --header-dark: #348f83;
+  --page-bg:#f3f3f3; --panel-bg:#fff; --text:#242424;
+  --muted:#838383;--link:#0275a2;--info-edge:#43a18f;
+  --info-bg:#f9fffe;--toc-bg:#fff;--shadow:0 1px 2px #0000000c;
+}
+html[data-theme="dark"] {
+  --header:#252526; --header-dark:#1d1d1e;--page-bg:#121214;--panel-bg:#202123;
+  --text:#ddd;--muted:#aaa;--border:#424243;--link:#e6a84a;
+  --toc-bg:#202123;--info-bg:#232b2a;--info-edge:#409785;
+}
+body{font-family:Arial,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.65}
+.site-header{height:44px;background:linear-gradient(100deg,var(--header),var(--header-dark));box-shadow:none}
+.nav-inner{max-width:none;padding:0 15px;gap:19px}
+.nav-logo{font-size:19px;font-weight:800;letter-spacing:-.8px}
+.nav-logo .logo-mark{height:25px;width:25px}
+.nav-links>a,.nav-links>button{font-size:13px;padding:0 11px;font-weight:700}
+.nav-links{gap:2px}
+.nav-special{display:flex;align-items:center;position:relative;color:#fff;font-weight:700}
+.nav-special>summary{list-style:none;display:flex;align-items:center;gap:7px;height:100%;padding:0 11px;cursor:pointer;font-size:13px}
+.nav-special>summary::-webkit-details-marker{display:none}
+.nav-special>summary:hover,.nav-special[open]>summary{background:#ffffff22}
+.nav-special>summary>svg{height:16px;width:16px}
+.nav-chevron{font-size:11px}
+.special-popover{position:absolute;top:100%;left:0;min-width:190px;background:var(--panel-bg);border:1px solid var(--border);box-shadow:0 5px 20px #0003;border-radius:2px;display:flex;flex-direction:column;z-index:80;padding:5px 0}
+.special-popover a,.special-popover button{color:var(--text);font-size:13px;padding:9px 14px;text-align:left;border:0;background:transparent;white-space:nowrap}
+.special-popover a:hover,.special-popover button:hover{background:var(--inset-bg);text-decoration:none}
+.nav-search{width:280px}.search-input-wrap{height:31px;border-radius:2px}
+.page-shell{max-width:1620px;grid-template-columns:minmax(0,1fr) 300px;gap:12px;padding:14px 16px 50px}
+.article-panel{border-radius:3px;box-shadow:none}
+.article-top{padding:23px 22px 0}
+.title-row{align-items:start;justify-content:space-between;gap:12px}
+h1{font-size:30px;line-height:1.3;letter-spacing:-.8px;font-weight:750;margin:0 0 3px}
+.document-submeta{font-size:12px;color:#777;margin:2px 0 0}
+.document-tools{display:flex;align-items:center;flex:none;border:1px solid var(--border);border-radius:3px;overflow:hidden;margin-top:1px;background:var(--panel-bg)}
+.document-tools button{min-width:39px;height:33px;background:transparent;border:0;border-right:1px solid var(--border);color:var(--muted);font-size:19px;line-height:1;display:grid;place-items:center}
+.document-tools button:last-child{border-right:0}
+.document-tools button:hover{background:var(--inset-bg);color:var(--link)}
+.ad-gap{height:110px}
+.article-body{padding:0 21px 56px}
+.category-line{border:1px solid #d6d6d6;margin:0 0 15px;padding:6px 9px;font-size:12.5px;color:var(--text)}
+.supported-line{display:block!important;border:0;padding:1px 2px;background:transparent;margin:9px 0 14px;font-size:13.3px;font-weight:600}
+.wiki-infobox{min-height:53px;align-items:stretch;margin:0 0 15px;border:1px solid #45a595;border-radius:0;background:var(--info-bg)}
+.infobox-icon{width:50px;display:grid;place-items:center;background:#45a595;color:#fff;font-size:25px;font-weight:700;flex:none}
+.infobox-message{padding:8px 13px;gap:0}
+.infobox-message strong{font-size:14px;line-height:1.3}
+.infobox-message span{font-size:12px}
+.article-index{font-size:13.2px;min-width:285px;margin:0 0 23px;padding:9px 14px 12px;border:1px solid var(--strong-border);background:var(--toc-bg)}
+.toc-header{font-size:15.5px;margin:0 0 5px}
+.toc-list li{line-height:1.55}.toc-list a{padding:0}
+.toc-depth-2{padding-left:12px}.toc-depth-3{padding-left:25px;font-size:12.8px}
+.wiki-document{font-size:14.3px;line-height:1.72}
+.wiki-document .wiki-heading{font-size:22px;font-weight:760;margin:31px 0 15px;border-bottom:1px solid var(--strong-border);padding-bottom:4px;letter-spacing:-.4px}
+.wiki-document .wiki-subheading{font-size:18px;margin:20px 0 10px;padding-bottom:3px;font-weight:730}
+.wiki-document .wiki-heading>.heading-anchor,.wiki-subheading .heading-anchor{color:var(--text)}
+.wiki-notice{border-left:0;background:transparent;font-size:13.5px;padding:2px 0;gap:4px;margin:4px 0 8px}
+.wiki-notice .notice-icon{color:var(--text)}
+.wiki-step{margin:3px 0;gap:7px}.step-num{min-width:19px}
+.right-rail{top:58px;max-height:calc(100vh - 60px);gap:10px}
+.rail-box{border-radius:3px;box-shadow:none;padding:0 13px 8px}
+.rail-heading{padding:11px 0 9px;margin-bottom:0;font-size:14px}
+.rail-heading a{font-size:12px}
+.rail-events a{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--link);line-height:1.5}
+.rail-events a:last-child{border-bottom:0}
+.rail-entry-title{font-weight:500}
+.rail-entry-sub{font-size:11px;color:var(--muted)}
+.rail-compact a{font-size:12px}
+.rail-toc{max-height:340px}.rail-toc li{border:0}.rail-toc a{padding:5px 0;font-size:12px}
+.float-controls{bottom:17px;right:12px}
+@media(max-width:1024px){.page-shell{max-width:100%;padding:10px 12px 40px}.right-rail{display:none}}
+@media(max-width:680px){
+ .site-header{height:44px}.nav-inner{gap:6px;padding:0 8px}.nav-logo{font-size:17px}.nav-logo .logo-mark{height:21px;width:21px}
+ .nav-special{display:none}.nav-search{width:auto}.search-input-wrap{height:30px}
+ .page-shell{padding:4px 0 45px}.article-top{padding:16px 11px 0}
+ .title-row h1{font-size:24px;line-height:1.32;letter-spacing:-.5px}
+ .document-tools{margin-top:2px}.document-tools button{height:28px;min-width:26px;font-size:16px}
+ .document-submeta{font-size:11.5px}.ad-gap{height:55px}
+ .article-body{padding:0 12px 35px}.category-line{font-size:11.5px;padding:6px 7px;margin-bottom:9px}
+ .supported-line{font-size:12px;margin:6px 0 10px}
+ .wiki-infobox{min-height:45px;margin-bottom:12px}.infobox-icon{width:37px;font-size:19px}.infobox-message{padding:5px 8px}.infobox-message strong{font-size:12.5px}.infobox-message span{font-size:11px}
+ .article-index{display:table;width:auto;min-width:0;padding:8px 10px 10px;margin-bottom:19px}.toc-header{font-size:14px}.toc-list{font-size:12.4px}.toc-depth-2{padding-left:10px}.toc-depth-3{padding-left:16px;font-size:12px}
+ .wiki-document{font-size:13.7px}.wiki-document .wiki-heading{font-size:20px;margin:24px 0 11px}.wiki-document .wiki-subheading{font-size:16.8px;margin:18px 0 7px}
+ .wiki-notice{font-size:12.7px}.wiki-step{gap:5px}
+ .search-results{top:49px}.float-controls{right:9px;bottom:12px}
+}
+@media(max-width:370px){.title-row h1{font-size:21px}.document-tools button{min-width:23px}.nav-logo{font-size:15px}.nav-logo .logo-mark{height:19px;width:19px}}
+
+</style>
+</head>
+<body id="top">
+<header class="site-header">
+<div class="nav-inner">
+<button aria-expanded="false" aria-label="문서 메뉴 열기" class="mobile-menu nav-icon-btn" id="openMenu" title="문서 목차"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+<a aria-label="문서 맨 위로" class="nav-logo" href="#top"><svg aria-hidden="true" class="logo-mark" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 10.5V23m0 0L9 13m11.5 10L34 13m-13.5 10L8 31m12.5-8L34 31"></path><circle cx="20.5" cy="7" r="3.5"></circle><circle cx="6.5" cy="11" r="3.5"></circle><circle cx="35" cy="11" r="3.5"></circle><circle cx="6" cy="33" r="3.5"></circle><circle cx="35" cy="33" r="3.5"></circle><circle cx="20.5" cy="24" r="4"></circle></svg><span class="logo-word">나무위키</span></a>
+<nav aria-label="사이트 메뉴" class="nav-links">
+<a class="nav-core" href="#rail-recent"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 5v7l4 3"></path></svg>최근 변경</a>
+<a class="nav-core" href="#rail-discuss"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 5h16v12H8l-4 3V5Z"></path><path d="M8 9h8m-8 4h5"></path></svg>최근 토론</a>
+<details class="nav-special"><summary><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="13" rx="2" width="16" x="4" y="7"></rect><path d="M8 7V4h8v3M4 12h16"></path></svg> 특수 기능 <span class="nav-chevron">▾</span></summary><div class="special-popover"><a href="#toc">문서 목차</a><a href="#s2-a">Android 설치</a><a href="#s2-b">iOS 설치</a><a href="#s5">문제 해결</a><button id="shareNav" type="button">문서 링크 복사</button></div></details>
+</nav>
+<div class="nav-search" id="searchRoot" role="search"><div class="search-input-wrap"><input aria-controls="searchResults" aria-expanded="false" aria-label="문서 내 검색" autocomplete="off" id="siteSearch" placeholder="여기에서 검색" type="search"/><kbd class="shortcut">⌘ K</kbd><button aria-label="검색 실행" id="searchButton"><svg viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg></button></div><div class="search-results" hidden="" id="searchResults" role="listbox"></div></div>
+<button aria-label="다크 모드 전환" class="nav-icon-btn theme-button" id="themeButton" title="테마 전환"><svg viewbox="0 0 24 24"><path d="M20.3 15.3A8.5 8.5 0 0 1 8.7 3.7 8.5 8.5 0 1 0 20.3 15.3Z"></path></svg></button>
+</div>
+</header>
+<div class="mobile-drawer-backdrop" hidden="" id="drawerBackdrop"></div>
+<aside aria-hidden="true" aria-label="모바일 목차" class="mobile-drawer" id="mobileDrawer"><div class="drawer-header"><span>문서 목차</span><button aria-label="메뉴 닫기" id="closeMenu">✕</button></div><ol class="drawer-list"><li class="toc-depth-1"><a href="#s0"><span class="toc-num">0.</span>개요 및 준비물</a></li>
+<li class="toc-depth-3"><a href="#s0-prep"><span class="toc-num"></span>준비물</a></li>
+<li class="toc-depth-3"><a href="#s0-flow"><span class="toc-num"></span>전체 진행 순서</a></li>
+<li class="toc-depth-1"><a href="#s1"><span class="toc-num">1.</span>공통 — 첫 번째 초기화</a></li>
+<li class="toc-depth-3"><a href="#sub-1-1"><span class="toc-num">1-1.</span>셋톱박스 종료</a></li>
+<li class="toc-depth-3"><a href="#sub-1-2"><span class="toc-num">1-2.</span>관리자 모드 진입</a></li>
+<li class="toc-depth-3"><a href="#sub-1-3"><span class="toc-num">1-3.</span>셋톱 Google 계정 로그인</a></li>
+<li class="toc-depth-1"><a href="#s2"><span class="toc-num">2.</span>모바일 OS별 원격 설치</a></li>
+<li class="toc-depth-2"><a href="#s2-a"><span class="toc-num">2-A.</span>Android 사용자</a></li>
+<li class="toc-depth-3"><a href="#sub-2-a-1"><span class="toc-num">2-A-1.</span>브라우저 원격 설치</a></li>
+<li class="toc-depth-3"><a href="#sub-2-a-2"><span class="toc-num">2-A-2.</span>Projectivy Launcher 원격 설치</a></li>
+<li class="toc-depth-3"><a href="#s2-a-android-ready"><span class="toc-num"></span>Android 원격 설치 준비 완료</a></li>
+<li class="toc-depth-2"><a href="#s2-b"><span class="toc-num">2-B.</span>iOS 사용자</a></li>
+<li class="toc-depth-3"><a href="#sub-2-b-1"><span class="toc-num">2-B-1.</span>브라우저 원격 설치</a></li>
+<li class="toc-depth-3"><a href="#sub-2-b-2"><span class="toc-num">2-B-2.</span>Projectivy Launcher 원격 설치</a></li>
+<li class="toc-depth-3"><a href="#s2-b-ios-ready"><span class="toc-num"></span>iOS 원격 설치 준비 완료</a></li>
+<li class="toc-depth-2"><a href="#repeat"><span class="toc-num"></span>※ 원격 설치 반복에 관한 설명</a></li>
+<li class="toc-depth-1"><a href="#s3"><span class="toc-num">3.</span>공통 — 두 번째 초기화</a></li>
+<li class="toc-depth-3"><a href="#sub-3-1"><span class="toc-num">3-1.</span>셋톱박스 종료</a></li>
+<li class="toc-depth-3"><a href="#sub-3-2"><span class="toc-num">3-2.</span>관리자 모드 진입</a></li>
+<li class="toc-depth-3"><a href="#sub-3-3"><span class="toc-num">3-3.</span>Google 계정 및 추가 앱 설치</a></li>
+<li class="toc-depth-3"><a href="#s3-check"><span class="toc-num"></span>확인 사항</a></li>
+<li class="toc-depth-1"><a href="#s4"><span class="toc-num">4.</span>홈 화면 변경</a></li>
+<li class="toc-depth-1"><a href="#s5"><span class="toc-num">5.</span>문제 해결 및 자주 묻는 질문</a></li>
+<li class="toc-depth-1"><a href="#s6"><span class="toc-num">6.</span>마지막 안내</a></li></ol><div class="drawer-bottom"><button id="drawerTheme">테마 전환</button><button id="drawerShare">링크 복사</button></div></aside>
+<div class="page-shell">
+<main class="article-panel" id="article">
+<div class="article-top">
+<div class="title-row"><h1>지니TV 외부 앱 설치 및 홈 화면 변경</h1><div aria-label="문서 도구" class="document-tools">
+<button aria-label="즐겨찾기 등록" id="favoriteButton" title="즐겨찾기" type="button">☆</button>
+<button aria-label="목차로 이동" id="btnTocTop" title="문서 목차" type="button">☷</button>
+<button aria-label="문서 링크 복사" id="btnCopyLink" title="문서 링크 복사" type="button">↗</button>
+<button aria-label="FAQ 접기" id="btnAllFaq" title="FAQ 모두 접기" type="button">▤</button>
+</div></div>
+<div class="document-submeta">최근 수정 시각 : 2026-10-18 (안내 원문 기준)</div>
+
+</div><div aria-hidden="true" class="ad-gap"></div>
+<div class="article-body">
+<div class="category-line"><span>분류:</span> <a href="#s0">안내</a><span class="category-sep">·</span><a href="#s1">지니TV</a><span class="category-sep">·</span><a href="#s2">외부 앱 설치</a></div><div class="supported-line">KSTB6188 / MA4000 / 지니TV 호환 셋톱박스 다 가능</div>
+<div class="wiki-infobox"><div class="infobox-icon">!</div><div class="infobox-message"><strong>공지 다 읽고 질문해라</strong><span>모바일 운영체제에 맞는 항목을 선택하고 순서대로 진행하면 됨.</span></div></div>
+<div class="article-index" id="toc"><div class="toc-header"><strong>목차</strong><button aria-controls="tocList" aria-expanded="true" class="toc-toggle" id="tocToggle">[접기]</button></div><ol class="toc-list" id="tocList"><li class="toc-depth-1"><a href="#s0"><span class="toc-num">0.</span>개요 및 준비물</a></li>
+<li class="toc-depth-3"><a href="#s0-prep"><span class="toc-num"></span>준비물</a></li>
+<li class="toc-depth-3"><a href="#s0-flow"><span class="toc-num"></span>전체 진행 순서</a></li>
+<li class="toc-depth-1"><a href="#s1"><span class="toc-num">1.</span>공통 — 첫 번째 초기화</a></li>
+<li class="toc-depth-3"><a href="#sub-1-1"><span class="toc-num">1-1.</span>셋톱박스 종료</a></li>
+<li class="toc-depth-3"><a href="#sub-1-2"><span class="toc-num">1-2.</span>관리자 모드 진입</a></li>
+<li class="toc-depth-3"><a href="#sub-1-3"><span class="toc-num">1-3.</span>셋톱 Google 계정 로그인</a></li>
+<li class="toc-depth-1"><a href="#s2"><span class="toc-num">2.</span>모바일 OS별 원격 설치</a></li>
+<li class="toc-depth-2"><a href="#s2-a"><span class="toc-num">2-A.</span>Android 사용자</a></li>
+<li class="toc-depth-3"><a href="#sub-2-a-1"><span class="toc-num">2-A-1.</span>브라우저 원격 설치</a></li>
+<li class="toc-depth-3"><a href="#sub-2-a-2"><span class="toc-num">2-A-2.</span>Projectivy Launcher 원격 설치</a></li>
+<li class="toc-depth-3"><a href="#s2-a-android-ready"><span class="toc-num"></span>Android 원격 설치 준비 완료</a></li>
+<li class="toc-depth-2"><a href="#s2-b"><span class="toc-num">2-B.</span>iOS 사용자</a></li>
+<li class="toc-depth-3"><a href="#sub-2-b-1"><span class="toc-num">2-B-1.</span>브라우저 원격 설치</a></li>
+<li class="toc-depth-3"><a href="#sub-2-b-2"><span class="toc-num">2-B-2.</span>Projectivy Launcher 원격 설치</a></li>
+<li class="toc-depth-3"><a href="#s2-b-ios-ready"><span class="toc-num"></span>iOS 원격 설치 준비 완료</a></li>
+<li class="toc-depth-2"><a href="#repeat"><span class="toc-num"></span>※ 원격 설치 반복에 관한 설명</a></li>
+<li class="toc-depth-1"><a href="#s3"><span class="toc-num">3.</span>공통 — 두 번째 초기화</a></li>
+<li class="toc-depth-3"><a href="#sub-3-1"><span class="toc-num">3-1.</span>셋톱박스 종료</a></li>
+<li class="toc-depth-3"><a href="#sub-3-2"><span class="toc-num">3-2.</span>관리자 모드 진입</a></li>
+<li class="toc-depth-3"><a href="#sub-3-3"><span class="toc-num">3-3.</span>Google 계정 및 추가 앱 설치</a></li>
+<li class="toc-depth-3"><a href="#s3-check"><span class="toc-num"></span>확인 사항</a></li>
+<li class="toc-depth-1"><a href="#s4"><span class="toc-num">4.</span>홈 화면 변경</a></li>
+<li class="toc-depth-1"><a href="#s5"><span class="toc-num">5.</span>문제 해결 및 자주 묻는 질문</a></li>
+<li class="toc-depth-1"><a href="#s6"><span class="toc-num">6.</span>마지막 안내</a></li></ol></div>
+<div class="wiki-document">
+<div class="wiki-notice"><span class="notice-icon">※</span><div>공지 다 읽고 질문해라</div></div>
+<h2 class="wiki-heading" id="s0"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s0">0.</a> 개요 및 준비물<a aria-label="이 문단으로 연결" class="heading-jump" href="#s0">#</a></h2>
+<p>본 공지는 지니TV 셋톱박스에 외부 브라우저와 Projectivy Launcher를 설치하여 기본 홈 화면을 변경하는 방법을 안내함</p>
+<h3 class="wiki-subheading" id="s0-prep"><a class="heading-anchor" href="#s0-prep"></a> 준비물 <a aria-label="이 문단으로 연결" class="heading-jump" href="#s0-prep">#</a></h3>
+<div class="wiki-step"><span class="step-num">①</span><span>Android 또는 iOS 기기 (택 1)</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>새로 생성한 Google 계정</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>인터넷에 연결된 지니TV 셋톱박스</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>인내심 ( 천천히 하세요 걍다읽으셈제발 3줄이상못보면뒤로가기추천함간절하지않은걸로간주하겠습니다! )</span></div>
+<h3 class="wiki-subheading" id="s0-flow"><a class="heading-anchor" href="#s0-flow"></a> 전체 진행 순서 <a aria-label="이 문단으로 연결" class="heading-jump" href="#s0-flow">#</a></h3>
+<div class="flow-step">1차 초기화</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">Google 계정 로그인</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">스마트폰으로 앱 원격 설치 요청</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">2차 초기화</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">추가 앱 설치 및 홈 화면 변경</div>
+<div class="wiki-notice"><span class="notice-icon">※</span><div>초기화는 총 2회( 필요에 따라 더 ) 진행</div></div>
+<div class="wiki-notice"><span class="notice-icon">※</span><div>스마트폰과 지니TV는 반드시 동일한 Google 계정으로 로그인해야 함</div></div>
+<h2 class="wiki-heading" id="s1"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s1">1.</a> 공통 — 첫 번째 초기화<a aria-label="이 문단으로 연결" class="heading-jump" href="#s1">#</a></h2>
+<p>Android와 iOS 사용자 모두 동일하게 진행</p>
+<h3 class="wiki-subheading" id="sub-1-1"><a class="heading-anchor" href="#sub-1-1">1-1.</a> 셋톱박스 종료 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-1-1">#</a></h3>
+<div class="wiki-step"><span class="step-num">①</span><span>지니TV 셋톱박스를 켜고 아무 TV 채널이나 실행</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>셋톱박스 본체의 전원 버튼을 길게 누른 후 전원 메뉴가 나타나면 손을 떼기</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>아래 세 가지 항목 중 '셋톱박스 전원 끄기'를 선택</span></div>
+<div class="wiki-bullet"><span class="bullet-dot">•</span><span>셋톱박스 전원 끄기 ( 요거 선택 )</span></div>
+<div class="wiki-bullet"><span class="bullet-dot">•</span><span>셋톱박스 다시 시작</span></div>
+<div class="wiki-bullet"><span class="bullet-dot">•</span><span>저전력 모드</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>셋톱박스가 완전히 꺼질 때까지 기다립니다. (약 10초)</span></div>
+<h3 class="wiki-subheading" id="sub-1-2"><a class="heading-anchor" href="#sub-1-2">1-2.</a> 관리자 모드 진입 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-1-2">#</a></h3>
+<div class="wiki-step"><span class="step-num">⑤</span><span>전원이 꺼진 상태에서 본체 전원 버튼을 다시 길게 누르기</span></div>
+<div class="wiki-step"><span class="step-num">⑥</span><span>본체 상단 전원 표시등이 깜빡이기 시작하면 약 5~6회 점등할 때까지 지속해서 누르기</span></div>
+<div class="wiki-step"><span class="step-num">⑦</span><span>점등 횟수를 확인한 뒤 손을 떼기</span></div>
+<div class="wiki-step"><span class="step-num">⑧</span><span>정상적으로 진행되었다면 TV 화면에 관리자 모드가 나옴</span></div>
+<div class="wiki-step"><span class="step-num">⑨</span><span>공장초기화 비밀번호 입력 화면에서 리모컨으로 비밀번호를 입력</span></div>
+<p class="indented">일반적으로 사용되는 비밀번호 : 2485, ( 웬만해선 화면에 비밀번호가 뜹니다. )</p>
+<div class="wiki-step"><span class="step-num">⑩</span><span>화면 안내에 따라 공장초기화를 진행</span></div>
+<div class="wiki-notice"><span class="notice-icon">※</span><div>관리자 모드가 나타나지 않는다면 전원이 완전히 꺼졌는지 확인한 후 다시 시도</div></div>
+<h3 class="wiki-subheading" id="sub-1-3"><a class="heading-anchor" href="#sub-1-3">1-3.</a> 셋톱 Google 계정 로그인 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-1-3">#</a></h3>
+<div class="wiki-step"><span class="step-num">①</span><span>초기화가 완료될 때까지 기다리기</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>Google 로그인 화면이 나타나면 준비한 새 Google 계정으로 로그인</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>초기 설정을 완료하고 지니TV 메인 화면에 진입</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>아무 TV 채널이나 실행한 뒤 약 1분간 기다리기</span></div>
+<p>여기까지 완료했으면 이제 스마트폰을 쓸 차례</p>
+<h2 class="wiki-heading" id="s2"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s2">2.</a> 모바일 OS별 원격 설치<a aria-label="이 문단으로 연결" class="heading-jump" href="#s2">#</a></h2>
+<p>본인이 사용하는 운영체제에 해당하는 방법 하나만 진행</p>
+<p class="route-link"><a href="#s2-a">Android → 2-A</a></p>
+<p class="route-link"><a href="#s2-b">iOS → 2-B</a></p>
+<p>원격 설치 할 앱은 총 2개</p>
+<div class="wiki-step"><span class="step-num">①</span><span>인터넷 브라우저 ( ZEUS 브라우저, 브라우저히어 중 택1 )</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>Projectivy Launcher</span></div>
+<h2 class="wiki-heading" id="s2-a"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s2-a">2-A.</a> Android 사용자<a aria-label="이 문단으로 연결" class="heading-jump" href="#s2-a">#</a></h2>
+<p>갤럭시 등 Android OS 기기 사용자를 위한 방법</p>
+<h3 class="wiki-subheading" id="sub-2-a-1"><a class="heading-anchor" href="#sub-2-a-1">2-A-1.</a> 브라우저 원격 설치 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-2-a-1">#</a></h3>
+<div class="wiki-step"><span class="step-num">①</span><span>스마트폰에서 Google Play 스토어를 실행</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>우측 상단 프로필을 눌러 지니TV에 로그인한 Google 계정으로 전환</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>검색창에 ' 브라우저히어 '를 검색</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>해당 브라우저의 앱 상세 페이지로 이동</span></div>
+<div class="wiki-step"><span class="step-num">⑤</span><span>설치 버튼 우측의 펼침 버튼(∨) 누르기</span></div>
+<div class="wiki-step"><span class="step-num">⑥</span><span>'다른 기기에 설치' 또는 기기 선택 메뉴에서 본인의 지니TV 셋톱박스를 선택</span></div>
+<div class="wiki-step"><span class="step-num">⑦</span><span>설치</span></div>
+<div class="wiki-step"><span class="step-num">⑧</span><span>가능하다면 동일한 앱의 설치 요청을 3~4회 시도하거나 약 5분간 기다리기 ( 기다리면서 밑에거 해도됨 )</span></div>
+<h3 class="wiki-subheading" id="sub-2-a-2"><a class="heading-anchor" href="#sub-2-a-2">2-A-2.</a> Projectivy Launcher 원격 설치 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-2-a-2">#</a></h3>
+<div class="wiki-step"><span class="step-num">①</span><span>Google Play 스토어에서 ' Projectivy Launcher '를 검색</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>앱 상세 페이지로 이동</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>설치 버튼 우측의 펼침 버튼(∨) 누르기</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>기기 목록에서 본인의 지니TV 셋톱박스를 선택</span></div>
+<div class="wiki-step"><span class="step-num">⑤</span><span>설치</span></div>
+<div class="wiki-step"><span class="step-num">⑥</span><span>마찬가지로 가능하다면 설치 요청을 3~4회 시도</span></div>
+<h3 class="wiki-subheading" id="s2-a-android-ready"><a class="heading-anchor" href="#s2-a-android-ready"></a> Android 원격 설치 준비 완료 <a aria-label="이 문단으로 연결" class="heading-jump" href="#s2-a-android-ready">#</a></h3>
+<p>이 단계에서 셋톱박스에 앱이 실제로 설치되지 않았더라도 다음 절차를 진행할 수 있음. 정상임 설치 안되는게 정상</p>
+<p>설치 요청 자체가 거부되거나 기기 목록에 TV가 나타나지 않는다면 아래 문제 해결 항목을 먼저 확인 ( 맨밑에있음 )</p>
+<p>이제 <a href="#s3">【 3. 공통 — 두 번째 초기화 】</a>로 ㄱㄱ</p>
+<h2 class="wiki-heading" id="s2-b"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s2-b">2-B.</a> iOS 사용자<a aria-label="이 문단으로 연결" class="heading-jump" href="#s2-b">#</a></h2>
+<p>아이폰 등 iOS 기기 사용자를 위한 방법</p>
+<p>Android와 달리 Safari에서 Google Play 웹사이트에 접속하여 설치</p>
+<h3 class="wiki-subheading" id="sub-2-b-1"><a class="heading-anchor" href="#sub-2-b-1">2-B-1.</a> 브라우저 원격 설치 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-2-b-1">#</a></h3>
+<div class="wiki-step"><span class="step-num">①</span><span>아이폰에서 Safari를 실행</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>아래 링크에 접속</span></div>
+<p>ZEUS 브라우저</p>
+<p class="direct-url"><a class="ext-link" href="https://play.google.com/store/apps/details?id=com.goodtoolapps.zeus" rel="noopener noreferrer" target="_blank">https://play.google.com/store/apps/details?id=com.goodtoolapps.zeus</a><span aria-label="외부 링크" class="external-icon">↗</span></p>
+<div class="wiki-notice"><span class="notice-icon">※</span><div>브라우저는 ZEUS 또는 BrowserHere 중 택1, 본 안내는 ZEUS를 기준으로 진행</div></div>
+<div class="wiki-step"><span class="step-num">③</span><span>우측 상단 프로필을 누르기</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>계정 전환 메뉴에서 지니TV에 로그인한 Google 계정을 선택</span></div>
+<div class="wiki-step"><span class="step-num">⑤</span><span>설치 버튼을 누르기</span></div>
+<div class="wiki-step"><span class="step-num">⑥</span><span>설치할 기기를 선택하는 화면이 나타나면 본인의 지니TV 셋톱박스를 선택</span></div>
+<div class="wiki-step"><span class="step-num">⑦</span><span>설치</span></div>
+<div class="wiki-step"><span class="step-num">⑧</span><span>해당 앱의 설치 요청 3~4회 시도하거나 약 5분간 기다리기</span></div>
+<h3 class="wiki-subheading" id="sub-2-b-2"><a class="heading-anchor" href="#sub-2-b-2">2-B-2.</a> Projectivy Launcher 원격 설치 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-2-b-2">#</a></h3>
+<div class="wiki-step"><span class="step-num">①</span><span>Safari에서 아래 링크에 접속합니다.</span></div>
+<p>Projectivy Launcher</p>
+<p class="direct-url"><a class="ext-link" href="https://play.google.com/store/apps/details?id=com.spocky.projengmenu" rel="noopener noreferrer" target="_blank">https://play.google.com/store/apps/details?id=com.spocky.projengmenu</a><span aria-label="외부 링크" class="external-icon">↗</span></p>
+<div class="wiki-step"><span class="step-num">②</span><span>'설치' 또는 '다른 기기에 설치'를 선택</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>기기 목록에서 본인의 지니TV 셋톱박스를 선택</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>설치</span></div>
+<div class="wiki-step"><span class="step-num">⑤</span><span>해당 앱의 설치 요청 3~4회 시도하거나 약 5분간 기다리기</span></div>
+<h3 class="wiki-subheading" id="s2-b-ios-ready"><a class="heading-anchor" href="#s2-b-ios-ready"></a> iOS 원격 설치 준비 완료 <a aria-label="이 문단으로 연결" class="heading-jump" href="#s2-b-ios-ready">#</a></h3>
+<p>이 단계에서 셋톱박스에 앱이 실제로 설치되지 않았더라도 다음 절차를 진행할 수 있음. 정상임 설치 안되는게 정상</p>
+<p>설치 요청 자체가 거부되거나 기기 목록에 TV가 나타나지 않는다면 아래 문제 해결 항목을 먼저 확인 ( 맨밑에있음 )</p>
+<p>이제 <a href="#s3">【 3. 공통 — 두 번째 초기화 】</a>로 ㄱㄱ</p>
+<h2 class="wiki-heading" id="repeat"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#repeat"></a> ※ 원격 설치 반복에 관한 설명<a aria-label="이 문단으로 연결" class="heading-jump" href="#repeat">#</a></h2>
+<p>설치를 여러 번 요청하는 이유는 이후 초기 설정에서 해당 앱이 설치 후보로 나타나도록 유도하기 위해 하는거 ( 알고리즘 작업 )</p>
+<p>3~4회는 시도 횟수에 관한 안내이며, 필수 횟수는 아님. 한 번의 요청으로 성공할 수도 있음</p>
+<p>설치 버튼이 비활성화되거나 추가 요청을 할 수 없다면 무리하게 반복할 필요는 없음. 기다리면 됨</p>
+<h2 class="wiki-heading" id="s3"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s3">3.</a> 공통 — 두 번째 초기화<a aria-label="이 문단으로 연결" class="heading-jump" href="#s3">#</a></h2>
+<p>Android와 iOS 사용자 모두 동일하게 진행</p>
+<h3 class="wiki-subheading" id="sub-3-1"><a class="heading-anchor" href="#sub-3-1">3-1.</a> 셋톱박스 종료 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-3-1">#</a></h3>
+<div class="wiki-step"><span class="step-num">①</span><span>지니TV 셋톱박스를 켜고 아무 TV 채널이나 실행</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>셋톱박스 본체의 전원 버튼을 길게 누른 후 전원 메뉴가 나타나면 손을 떼기</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>아래 세 가지 항목 중 '셋톱박스 전원 끄기'를 선택</span></div>
+<div class="wiki-bullet"><span class="bullet-dot">•</span><span>셋톱박스 전원 끄기 ( 요거 선택 )</span></div>
+<div class="wiki-bullet"><span class="bullet-dot">•</span><span>셋톱박스 다시 시작</span></div>
+<div class="wiki-bullet"><span class="bullet-dot">•</span><span>저전력 모드</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>셋톱박스가 완전히 꺼질 때까지 기다리기 (약 10초)</span></div>
+<h3 class="wiki-subheading" id="sub-3-2"><a class="heading-anchor" href="#sub-3-2">3-2.</a> 관리자 모드 진입 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-3-2">#</a></h3>
+<div class="wiki-step"><span class="step-num">⑤</span><span>전원이 꺼진 상태에서 본체 전원 버튼을 다시 길게 누르기</span></div>
+<div class="wiki-step"><span class="step-num">⑥</span><span>본체 상단 전원 표시등이 깜빡이기 시작하면 약 5~6회 점등할 때까지 지속해서 누르기</span></div>
+<div class="wiki-step"><span class="step-num">⑦</span><span>점등 횟수를 확인한 뒤 손을 떼기</span></div>
+<div class="wiki-step"><span class="step-num">⑧</span><span>정상적으로 진행되었다면 TV 화면에 관리자 모드가 나옴</span></div>
+<div class="wiki-step"><span class="step-num">⑨</span><span>공장초기화 비밀번호 입력 화면에서 리모컨으로 비밀번호를 입력</span></div>
+<p class="indented">일반적으로 사용되는 비밀번호 : 2485, ( 웬만해선 화면에 비밀번호가 뜹니다. )</p>
+<div class="wiki-step"><span class="step-num">⑩</span><span>화면 안내에 따라 공장초기화를 진행</span></div>
+<div class="wiki-notice"><span class="notice-icon">※</span><div>관리자 모드가 나타나지 않는다면 전원이 완전히 꺼졌는지 확인한 후 다시 시도</div></div>
+<h3 class="wiki-subheading" id="sub-3-3"><a class="heading-anchor" href="#sub-3-3">3-3.</a> Google 계정 및 추가 앱 설치 <a aria-label="이 문단으로 연결" class="heading-jump" href="#sub-3-3">#</a></h3>
+<div class="wiki-notice"><span class="notice-icon">※</span><div>지금부터는 화면을 넘기기 전에 내용을 확인하셈</div></div>
+<div class="wiki-step"><span class="step-num">①</span><span>초기화가 완료되면 Google 로그인 화면이 나타날 때까지 기다리기</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>첫 번째 초기화에서 사용한 Google 계정으로 로그인</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>초기 설정 화면을 하나씩 확인하면서 진행</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>'Google Play에서 앱 받기' 화면이 나타나는지 확인</span></div>
+<div class="wiki-step"><span class="step-num">⑤</span><span>계속 진행하여 '추가 앱 설치' 화면으로 이동</span></div>
+<div class="wiki-step"><span class="step-num">⑥</span><span>앞서 원격 설치를 요청했던 브라우저와 Projectivy Launcher가 목록에 있는지 확인</span></div>
+<div class="wiki-step"><span class="step-num">⑦</span><span>두 앱을 선택하여 설치를 진행</span></div>
+<p>상단의 '다음 앱 모두 설치'를 선택해도 되지만, 설치할 앱 목록을 먼저 확인하기</p>
+<div class="wiki-step"><span class="step-num">⑧</span><span>설치 및 초기 설정을 계속 진행하기</span></div>
+<div class="wiki-step"><span class="step-num">⑨</span><span>'TV로 전송하기' 화면이 나타나면 약 5분간 기다린 후 화면 안내에 따라 진행</span></div>
+<h3 class="wiki-subheading" id="s3-check"><a class="heading-anchor" href="#s3-check"></a> 확인 사항 <a aria-label="이 문단으로 연결" class="heading-jump" href="#s3-check">#</a></h3>
+<p>아래 두 앱이 설치 대상으로 표시되는지 확인</p>
+<div class="wiki-step"><span class="step-num">①</span><span>ZEUS 또는 BrowserHere</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>Projectivy Launcher</span></div>
+<p>두 앱이 추가 앱 목록에 나타났다면 성공임</p>
+<p>앱이 목록에 없다면 다시하세요~~</p>
+<h2 class="wiki-heading" id="s4"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s4">4.</a> 홈 화면 변경<a aria-label="이 문단으로 연결" class="heading-jump" href="#s4">#</a></h2>
+<div class="wiki-step"><span class="step-num">①</span><span>초기 설정 및 앱 설치가 완료되면 홈 화면 선택 창이 나타나는지 확인하기</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>목록에 Projectivy Launcher가 있다면 선택</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>다음 두 항목 중 원하는 옵션을 선택합니다.</span></div>
+<h3 class="wiki-subheading" id="s4-always"><a class="heading-anchor" href="#s4-always"></a> 항상 <a aria-label="이 문단으로 연결" class="heading-jump" href="#s4-always">#</a></h3>
+<p>Projectivy Launcher를 기본 홈 화면으로 사용</p>
+<p>본인이 티비 채널 안본다면 걍이거써도됨 안귀찮고 편해요</p>
+<h3 class="wiki-subheading" id="s4-once"><a class="heading-anchor" href="#s4-once"></a> 한 번만 <a aria-label="이 문단으로 연결" class="heading-jump" href="#s4-once">#</a></h3>
+<p>이번 실행에만 Projectivy Launcher를 사용</p>
+<p>이후 홈 화면을 열 때 다시 선택 창이 나타날 수 있음 왔다갔다 가능.. 할 거라고 예상은 하는데 잘모름 필자는 항상으로 해놨습니다.</p>
+<div class="wiki-notice"><span class="notice-icon">※</span><div>'한 번만'을 선택했다고 매번 선택 창이 반드시 나타나는 것은 아니라는 뜻</div></div>
+<div class="wiki-notice"><span class="notice-icon">※</span><div>Projectivy Launcher를 기본으로 설정해도 지니TV 채널 이용 가능 여부나 전환 방식은 기기에 따라 달라질 수 있음</div></div>
+<p>Projectivy Launcher의 홈 화면이 정상적으로 나타나면 끝 이제 셋톱꺼도 똥꼬쇼하면서 다시 킬필요없음 셋톱껏다켜도됨</p>
+<p>근데 업데이트 될 수도 있으니까 그냥 셋톱은 끄지 말도록 하자.</p>
+<h2 class="wiki-heading" id="s5"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s5">5.</a> 문제 해결 및 자주 묻는 질문<a aria-label="이 문단으로 연결" class="heading-jump" href="#s5">#</a></h2>
+<details class="faq-item" id="faq-1" open=""><summary><span class="faq-q">Q.</span><span>관리자 모드에 안들어가져요..</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. 셋톱박스가 완전히 종료된 상태에서 전원 버튼을 누르고 있는지 확인하세요. 표시등이 약 5~6회 점멸했을 때 손을 떼는 방식으로 다시 시도하세요.</p>
+</div></details>
+<details class="faq-item" id="faq-2" open=""><summary><span class="faq-q">Q.</span><span>Google Play에서 TV가 기기 목록에 나타나지 않아요ㅜㅠ</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. 스마트폰과 지니TV에 로그인한 Google 계정이 동일한지 확인하세요. TV의 인터넷 연결 상태도 확인하고, Google Play 기기 목록을 다시 확인하세요.</p>
+</div></details>
+<details class="faq-item" id="faq-3" open=""><summary><span class="faq-q">Q.</span><span>원격 설치를 요청했는데 앱이 안설치되는데요..</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. 원격 설치 요청과 실제 설치 완료는 별개입니다. 이 안내에서는 2차 초기화 후 추가 앱 설치 화면에 해당 앱이 나타나는지 확인합니다.</p>
+</div></details>
+<details class="faq-item" id="faq-4" open=""><summary><span class="faq-q">Q.</span><span>'설치 예약' 또는 '대기 중'이라고 표시됩니다.</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. 정상입니다. 공지 다시 읽으세요.</p>
+</div></details>
+<details class="faq-item" id="faq-5" open=""><summary><span class="faq-q">Q.</span><span>'Google Play에서 앱 받기' 화면이 안나오는데요..</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. Google 계정이 동일한지 확인하세요. 원문에서 안내하는 방법은 원격 설치 요청을 다시 진행한 뒤 초기 설정을 재시도하는 방식이지만, 화면이 반드시 나타난다는 보장은 없습니다.</p>
+</div></details>
+<details class="faq-item" id="faq-6" open=""><summary><span class="faq-q">Q.</span><span>추가 앱 설치 화면에 브라우저나 Projectivy Launcher가 없어요..</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. 깡계로 한게 맞는지 확인하고,</p>
+<p>스마트폰에서 앱을 선택할 때 설치 대상이 올바른 셋톱박스였는지 확인하세요. 이후 OS별 원격 설치 단계부터 다시 확인하세요.</p>
+</div></details>
+<details class="faq-item" id="faq-7" open=""><summary><span class="faq-q">Q.</span><span>저장 공간 부족이라는데요..</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. 정상입니다. 알고리즘을 만들어서 구글 TV 안의 추천 앱 기능으로 다운로드 하는 절차를 설명 드리고 있습니다.</p>
+<p>모바일 기기의 플레이스토어에서 저장 공간 부족이라고 표시되는 것은 해당 절차와 관계가 없습니다.</p>
+</div></details>
+<details class="faq-item" id="faq-8" open=""><summary><span class="faq-q">Q.</span><span>홈 화면 선택 창이 안나타나요..</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. 먼저 Projectivy Launcher 설치가 완료되었는지 확인하세요.</p>
+<p>플레이스토어에서 확인 가능합니다. 설치 상태라면 다운로드가 불가능합니다.</p>
+<p>이후 설치가 되어있지 않거나, 설치가 되어있다고 표시되면 다시 초기화 하세요.</p>
+</div></details>
+<details class="faq-item" id="faq-9" open=""><summary><span class="faq-q">Q.</span><span>Google 계정 추가 인증이 필요하다는데요?</span><span aria-hidden="true" class="faq-caret">▾</span></summary><div class="faq-body">
+<p class="faq-answer-lead">A. 로그인한 Google 계정에서 제공하는 본인 확인 방법을 이용하세요.</p>
+<p>Android 기기에서는 다음과 같은 경로로 보안 코드를 확인할 수 있는 경우가 있습니다.</p>
+<p>설정 → Google 계정 → 보안 및 로그인 → 보안 코드</p>
+<p>표시되는 인증 방식과 메뉴는 기기에 따라 다릅니다.</p>
+</div></details>
+<h2 class="wiki-heading" id="s6"><a aria-label="이 문단 링크 복사" class="heading-anchor" href="#s6">6.</a> 마지막 안내<a aria-label="이 문단으로 연결" class="heading-jump" href="#s6">#</a></h2>
+<div class="wiki-step"><span class="step-num">①</span><span>공지의 순서를 지켜서 진행해주세요.</span></div>
+<div class="wiki-step"><span class="step-num">②</span><span>Android와 iOS 절차중에서 Android는 무엇을 사용해도 괜찮습니다.</span></div>
+<div class="wiki-step"><span class="step-num">③</span><span>원격 설치를 요청했다고 해서 티비에 앱 설치가 완료된 것은 아닙니다.</span></div>
+<div class="wiki-step"><span class="step-num">④</span><span>두 번째 초기화에서는 '추가 앱 설치' 화면을 반드시 확인하세요.</span></div>
+<p>질문 전 공지를 끝까지 읽어 주세요!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!</p></div>
+</div>
+<footer class="article-footer"><div>본 문서의 내용은 지니TV 외부 앱 설치 안내를 정리한 것입니다.</div><div class="footer-small"><a href="#top">위로</a> · <a href="#toc">목차</a> · <a href="#s5">질문 및 문제 해결</a></div></footer>
+</main>
+<aside aria-label="문서 사이드바" class="right-rail">
+<section class="rail-box" id="rail-recent"><div class="rail-heading"><strong>최근 변경</strong><a aria-label="문서 목차 열기" href="#toc">더 보기 ›</a></div><div class="rail-events">
+<a href="#s0"><span class="rail-entry-title">지니TV 외부 앱 설치 및 홈 화면 변경</span><span class="rail-entry-sub">문서 안내 · 0. 개요</span></a>
+<a href="#s2-a"><span class="rail-entry-title">Android 원격 설치</span><span class="rail-entry-sub">문서 항목 · 2-A</span></a>
+<a href="#s2-b"><span class="rail-entry-title">iOS 원격 설치</span><span class="rail-entry-sub">문서 항목 · 2-B</span></a>
+<a href="#s3"><span class="rail-entry-title">두 번째 초기화</span><span class="rail-entry-sub">문서 항목 · 3</span></a>
+<a href="#s4"><span class="rail-entry-title">홈 화면 변경</span><span class="rail-entry-sub">문서 항목 · 4</span></a>
+</div></section>
+<section class="rail-box" id="rail-discuss"><div class="rail-heading"><strong>최근 토론</strong><a href="#s5">전체 ›</a></div><div class="rail-events rail-compact"><a href="#s5">설치 문제 해결 및 자주 묻는 질문</a><a href="#faq-1">관리자 모드에 진입하지 못할 때</a><a href="#faq-2">Google Play에 TV가 표시되지 않을 때</a></div></section>
+<section class="rail-box rail-toc-box"><div class="rail-heading"><strong>문서 목차</strong><a href="#toc">펼치기 ›</a></div><ol class="rail-toc"><li><a href="#s0">0. 개요 및 준비물</a></li><li><a href="#s1">1. 공통 — 첫 번째 초기화</a></li><li><a href="#s2">2. 모바일 OS별 원격 설치</a></li><li><a href="#s3">3. 공통 — 두 번째 초기화</a></li><li><a href="#s4">4. 홈 화면 변경</a></li><li><a href="#s5">5. 문제 해결 및 자주 묻는 질문</a></li><li><a href="#s6">6. 마지막 안내</a></li></ol></section>
+</aside>
+</div>
+<div aria-label="페이지 이동" class="float-controls"><button aria-label="목차로 이동" id="floatToc" title="목차"><svg viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><button aria-label="맨 위로" id="floatTop" title="맨 위로"><svg viewbox="0 0 24 24"><path d="m5 14 7-7 7 7"></path></svg></button><button aria-label="맨 아래로" id="floatBottom" title="맨 아래로"><svg viewbox="0 0 24 24"><path d="m5 10 7 7 7-7"></path></svg></button></div>
+<div aria-live="polite" class="toast" id="toast"></div>
+<script>window.__SEARCH_INDEX__=[{"id": "s0", "title": "개요 및 준비물", "num": "0.", "level": 1}, {"id": "s0-prep", "title": "준비물", "num": "", "level": 3}, {"id": "s0-flow", "title": "전체 진행 순서", "num": "", "level": 3}, {"id": "s1", "title": "공통 — 첫 번째 초기화", "num": "1.", "level": 1}, {"id": "sub-1-1", "title": "셋톱박스 종료", "num": "1-1.", "level": 3}, {"id": "sub-1-2", "title": "관리자 모드 진입", "num": "1-2.", "level": 3}, {"id": "sub-1-3", "title": "셋톱 Google 계정 로그인", "num": "1-3.", "level": 3}, {"id": "s2", "title": "모바일 OS별 원격 설치", "num": "2.", "level": 1}, {"id": "s2-a", "title": "Android 사용자", "num": "2-A.", "level": 2}, {"id": "sub-2-a-1", "title": "브라우저 원격 설치", "num": "2-A-1.", "level": 3}, {"id": "sub-2-a-2", "title": "Projectivy Launcher 원격 설치", "num": "2-A-2.", "level": 3}, {"id": "s2-a-android-ready", "title": "Android 원격 설치 준비 완료", "num": "", "level": 3}, {"id": "s2-b", "title": "iOS 사용자", "num": "2-B.", "level": 2}, {"id": "sub-2-b-1", "title": "브라우저 원격 설치", "num": "2-B-1.", "level": 3}, {"id": "sub-2-b-2", "title": "Projectivy Launcher 원격 설치", "num": "2-B-2.", "level": 3}, {"id": "s2-b-ios-ready", "title": "iOS 원격 설치 준비 완료", "num": "", "level": 3}, {"id": "repeat", "title": "※ 원격 설치 반복에 관한 설명", "num": "", "level": 2}, {"id": "s3", "title": "공통 — 두 번째 초기화", "num": "3.", "level": 1}, {"id": "sub-3-1", "title": "셋톱박스 종료", "num": "3-1.", "level": 3}, {"id": "sub-3-2", "title": "관리자 모드 진입", "num": "3-2.", "level": 3}, {"id": "sub-3-3", "title": "Google 계정 및 추가 앱 설치", "num": "3-3.", "level": 3}, {"id": "s3-check", "title": "확인 사항", "num": "", "level": 3}, {"id": "s4", "title": "홈 화면 변경", "num": "4.", "level": 1}, {"id": "s4-always", "title": "항상", "num": "", "level": 3}, {"id": "s4-once", "title": "한 번만", "num": "", "level": 3}, {"id": "s5", "title": "문제 해결 및 자주 묻는 질문", "num": "5.", "level": 1}, {"id": "faq-1", "title": "관리자 모드에 안들어가져요..", "num": "", "level": 4}, {"id": "faq-2", "title": "Google Play에서 TV가 기기 목록에 나타나지 않아요ㅜㅠ", "num": "", "level": 4}, {"id": "faq-3", "title": "원격 설치를 요청했는데 앱이 안설치되는데요..", "num": "", "level": 4}, {"id": "faq-4", "title": "'설치 예약' 또는 '대기 중'이라고 표시됩니다.", "num": "", "level": 4}, {"id": "faq-5", "title": "'Google Play에서 앱 받기' 화면이 안나오는데요..", "num": "", "level": 4}, {"id": "faq-6", "title": "추가 앱 설치 화면에 브라우저나 Projectivy Launcher가 없어요..", "num": "", "level": 4}, {"id": "faq-7", "title": "저장 공간 부족이라는데요..", "num": "", "level": 4}, {"id": "faq-8", "title": "홈 화면 선택 창이 안나타나요..", "num": "", "level": 4}, {"id": "faq-9", "title": "Google 계정 추가 인증이 필요하다는데요?", "num": "", "level": 4}, {"id": "s6", "title": "마지막 안내", "num": "6.", "level": 1}];</script>
+<script>
+(()=>{'use strict';
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const savedTheme = (()=>{ try{return localStorage.getItem('genietv-wiki-theme')}catch(e){return null} })();
+  const systemDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+  let currentTheme = savedTheme || (systemDark ? 'dark' : 'light');
+  function applyTheme(next){ currentTheme=next;root.setAttribute('data-theme',next);$('themeButton').setAttribute('aria-label',next==='dark'?'라이트 모드 전환':'다크 모드 전환');try{localStorage.setItem('genietv-wiki-theme',next)}catch(e){} }
+  function toggleTheme(){applyTheme(currentTheme==='dark'?'light':'dark');}
+  applyTheme(currentTheme);
+  $('themeButton').addEventListener('click',toggleTheme);
+  $('drawerTheme').addEventListener('click',()=>{toggleTheme();closeDrawer()});
+  let toastTimer;
+  function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+  async function copyLink(){let url=location.href;try{await navigator.clipboard.writeText(url);toast('문서 링크를 복사했음')}catch(e){const inp=document.createElement('textarea');inp.value=url;inp.style.position='fixed';inp.style.opacity='0';document.body.appendChild(inp);inp.select();const ok=document.execCommand('copy');inp.remove();toast(ok?'문서 링크를 복사했음':'주소창에서 링크를 복사하세요')}}
+  $('btnCopyLink').addEventListener('click',copyLink);$('shareNav').addEventListener('click',copyLink);$('drawerShare').addEventListener('click',()=>{copyLink();closeDrawer()});
+  function goto(id){const target=$(id);if(!target)return; if(target.matches('details'))target.open=true; if(location.hash!=='#'+id){location.hash=id;}else{target.scrollIntoView({behavior:'smooth',block:'start'})} closeDrawer();hideSearch();}
+  $('btnTocTop').addEventListener('click',()=>goto('toc'));
+  $('floatToc').addEventListener('click',()=>goto('toc'));
+  $('floatTop').addEventListener('click',()=>goto('top'));
+  $('floatBottom').addEventListener('click',()=>{window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});closeDrawer()});
+  const tocToggle=$('tocToggle'),tocList=$('tocList');
+  tocToggle.addEventListener('click',()=>{const opened=!tocList.hidden;tocList.hidden=opened;tocToggle.textContent=opened?'[펼치기]':'[접기]';tocToggle.setAttribute('aria-expanded',String(!opened))});
+  let faqCollapsed=false;
+  $('btnAllFaq').addEventListener('click',()=>{faqCollapsed=!faqCollapsed;document.querySelectorAll('.faq-item').forEach(el=>el.open=!faqCollapsed);$('btnAllFaq').textContent=faqCollapsed?'FAQ 펼치기':'FAQ 접기';$('btnAllFaq').title=faqCollapsed?'FAQ 모두 펼치기':'FAQ 모두 접기'});
+  // Mobile drawer
+  const drawer=$('mobileDrawer'),backdrop=$('drawerBackdrop');
+  function openDrawer(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');backdrop.hidden=false;$('openMenu').setAttribute('aria-expanded','true');$('closeMenu').focus();document.body.style.overflow='hidden'}
+  function closeDrawer(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');backdrop.hidden=true;$('openMenu').setAttribute('aria-expanded','false');document.body.style.overflow=''}
+  $('openMenu').addEventListener('click',()=>drawer.classList.contains('open')?closeDrawer():openDrawer());$('closeMenu').addEventListener('click',closeDrawer);backdrop.addEventListener('click',closeDrawer);
+  drawer.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',closeDrawer));
+  // Search only the actual article's headings and FAQ. No server request is made.
+  const input=$('siteSearch'),results=$('searchResults'),all=window.__SEARCH_INDEX__||[];
+  let visible=[];let current=-1;
+  const normalize=s=>(s||'').toLocaleLowerCase().replace(/\s+/g,'');
+  function hideSearch(){results.hidden=true;input.setAttribute('aria-expanded','false');current=-1}
+  function renderSearch(){const q=normalize(input.value);results.innerHTML='';if(!q){hideSearch();return}visible=all.filter(x=>normalize(x.title+' '+x.num).includes(q)).slice(0,12);current=-1;results.hidden=false;input.setAttribute('aria-expanded','true');if(!visible.length){results.innerHTML='<div class="search-empty">일치하는 문단이 없습니다.</div>';return}const label=document.createElement('div');label.className='search-label';label.textContent=`문서 내 검색 결과 ${visible.length}건`;results.appendChild(label);visible.forEach((x,i)=>{const b=document.createElement('button');b.className='search-result';b.type='button';b.setAttribute('role','option');const no=document.createElement('span');no.textContent=x.num|| (x.level===4?'Q.':'§');const title=document.createElement('span');title.textContent=x.title;b.append(no,title);b.addEventListener('click',()=>goto(x.id));results.appendChild(b)})}
+  input.addEventListener('input',renderSearch);
+  $('searchButton').addEventListener('click',()=>{if(input.value.trim()){if(visible[0])goto(visible[0].id);else renderSearch()}else input.focus()});
+  input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(results.hidden||!visible.length)return;e.preventDefault();current=(current+(e.key==='ArrowDown'?1:-1)+visible.length)%visible.length;results.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===current));}else if(e.key==='Enter'){if(visible.length){e.preventDefault();goto(visible[current<0?0:current].id)}}else if(e.key==='Escape'){hideSearch();input.blur()}});
+  document.addEventListener('click',e=>{if(!$('searchRoot').contains(e.target))hideSearch()});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();input.select()}if(e.key==='Escape'){hideSearch();closeDrawer()}});
+  // Highlight current heading in TOC, sidebar and mobile drawer.
+  const targets=[...document.querySelectorAll('.wiki-heading[id],.wiki-subheading[id],.faq-item[id]')];
+  const navs=[...document.querySelectorAll('.toc-list a,.drawer-list a,.rail-toc a')];
+  function activate(id){navs.forEach(a=>{const same=a.getAttribute('href')==='#'+id;a.classList.toggle('is-active',same);if(same){a.setAttribute('aria-current','location')}else{a.removeAttribute('aria-current')}})}
+  if('IntersectionObserver' in window){const positions=new Map();const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting)positions.set(e.target.id,e.boundingClientRect.top);else positions.delete(e.target.id)}if(positions.size){const id=[...positions].sort((a,b)=>Math.abs(a[1]-100)-Math.abs(b[1]-100))[0][0];activate(id)}},{rootMargin:'-70px 0px -68% 0px',threshold:0});targets.forEach(x=>observer.observe(x))}
+  window.addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.substring(1));if(id&&$(id)){if($(id).matches('details'))$(id).open=true;activate(id)}});
+  if(location.hash){const id=decodeURIComponent(location.hash.slice(1));if($(id)){if($(id).matches('details'))$(id).open=true;setTimeout(()=>$(id).scrollIntoView({block:'start'}),80)}}
+})();
+
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+ const btn=document.getElementById('favoriteButton');
+ let isSaved=false;
+ try{isSaved=localStorage.getItem('genietv-wiki-favorite')==='yes'}catch(e){}
+ const render=()=>{btn.textContent=isSaved?'★':'☆';btn.setAttribute('aria-pressed',String(isSaved));btn.title=isSaved?'즐겨찾기 해제':'즐겨찾기 등록'};
+ btn.addEventListener('click',()=>{isSaved=!isSaved;try{localStorage.setItem('genietv-wiki-favorite',isSaved?'yes':'no')}catch(e){}render()});render();
+});
+</script></body></html>
