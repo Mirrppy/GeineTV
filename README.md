@@ -1,5 +1,11 @@
 # 지니TV 뚫는법 v7
 
+## 공개 사이트
+- GitHub Pages: https://mirrzero.github.io/GeineTV/
+- 저장소: https://github.com/MirrZero/GeineTV
+
+> GitHub 계정명이 `style200517`에서 `MirrZero`로 변경되면서 이전 Pages 주소는 더 이상 사용하지 않습니다.
+
 ## 수정 내용
 - iOS 안내의 중복 Google Play 외부 링크 2곳 삭제
 - ZEUS 브라우저 / Projectivy Launcher 이름에 연결된 외부 링크만 각각 1개 유지
