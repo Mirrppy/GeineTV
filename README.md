@@ -1,10 +1,10 @@
 # 지니TV 뚫는법 v7
 
 ## 공개 사이트
-- GitHub Pages: https://mirrzero.github.io/GeineTV/
-- 저장소: https://github.com/MirrZero/GeineTV
+- GitHub Pages: https://mirrppy.github.io/GeineTV/
+- 저장소: https://github.com/Mirrppy/GeineTV
 
-> GitHub 계정명이 `style200517`에서 `MirrZero`로 변경되면서 이전 Pages 주소는 더 이상 사용하지 않습니다.
+> GitHub 계정명이 `MirrZero`에서 `Mirrppy`로 변경되면서 Pages 주소도 바뀌었습니다. 예전 주소(`mirrzero.github.io/GeineTV/`)는 더 이상 열리지 않습니다.
 
 ## 수정 내용
 - iOS 안내의 중복 Google Play 외부 링크 2곳 삭제
